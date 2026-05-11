@@ -1,47 +1,30 @@
-# Astro Starter Kit: Basics
+# cbendel.me
+
+Root landing page for [cbendel.me](https://cbendel.me). Static Astro site, deployed to Cloudflare Pages.
+
+Each significant project lives at its own subdomain (`photos.cbendel.me`, `opencourts.cbendel.me`, etc.) from its own repo. This repo only owns the root index page.
+
+## Develop
 
 ```sh
-yarn create astro@latest -- --template basics
+yarn install
+yarn dev      # http://localhost:4321
+yarn build    # ./dist
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Requires Node `>=22.12.0`.
 
-## 🚀 Project Structure
+## Structure
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+```
+src/
+  layouts/Layout.astro   shared HTML shell + global styles
+  pages/index.astro      the landing page
+public/                  favicons and static assets
+AGENTS.md                guidance for AI coding agents
+TODO.md                  followup ideas
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Followups
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `yarn install`             | Installs dependencies                            |
-| `yarn dev`             | Starts local dev server at `localhost:4321`      |
-| `yarn build`           | Build your production site to `./dist/`          |
-| `yarn preview`         | Preview your build locally, before deploying     |
-| `yarn astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `yarn astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-# cbendel.me
+See [TODO.md](./TODO.md).

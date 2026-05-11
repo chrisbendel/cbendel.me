@@ -1,0 +1,139 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const projects = [
+	{
+		href: "https://photos.cbendel.me",
+		name: "photos.cbendel.me",
+		description: "Photography.",
+	},
+	{
+		href: "https://opencourts.cbendel.me",
+		name: "opencourts.cbendel.me",
+		description: "Find open pickleball/tennis courts.",
+	},
+];
+---
+
+<Layout>
+	<nav class="topnav" aria-label="Primary">
+		<ul></ul>
+	</nav>
+
+	<main>
+		<header>
+			<h1>Chris Bendel</h1>
+		</header>
+
+		<section>
+			<h2>Projects</h2>
+			<ul class="links">
+				{
+					projects.map((p) => (
+						<li>
+							<a href={p.href}>{p.name}</a>
+							<span class="muted"> — {p.description}</span>
+						</li>
+					))
+				}
+			</ul>
+		</section>
+
+		<section>
+			<h2>Contact</h2>
+			<ul class="links">
+				<li><a href="mailto:chrissbendel@gmail.com">chrissbendel@gmail.com</a></li>
+				<li><a href="https://github.com/chrisbendel">github.com/chrisbendel</a></li>
+			</ul>
+		</section>
+	</main>
+</Layout>
+
+<style>
+	.topnav {
+		max-width: 640px;
+		margin: 0 auto;
+		padding: 1rem 1.25rem 0;
+	}
+
+	@media (min-width: 640px) {
+		.topnav {
+			padding: 1.5rem 1.5rem 0;
+		}
+	}
+
+	.topnav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		gap: 1.25rem;
+		flex-wrap: wrap;
+	}
+
+	main {
+		max-width: 640px;
+		margin: 0 auto;
+		padding: 1.5rem 1.25rem 2.5rem;
+	}
+
+	@media (min-width: 640px) {
+		main {
+			padding: 2rem 1.5rem 4rem;
+		}
+	}
+
+	header {
+		margin-bottom: 2.5rem;
+	}
+
+	@media (min-width: 640px) {
+		header {
+			margin-bottom: 3rem;
+		}
+	}
+
+	h1 {
+		font-size: 1.375rem;
+		font-weight: 600;
+		margin: 0;
+	}
+
+	@media (min-width: 640px) {
+		h1 {
+			font-size: 1.5rem;
+		}
+	}
+
+	h2 {
+		font-size: 1rem;
+		font-weight: 600;
+		margin: 0 0 0.75rem;
+		text-transform: lowercase;
+	}
+
+	section {
+		margin-bottom: 2rem;
+	}
+
+	@media (min-width: 640px) {
+		section {
+			margin-bottom: 2.5rem;
+		}
+	}
+
+	.muted {
+		color: var(--muted);
+	}
+
+	.links {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.links li {
+		margin-bottom: 0.25rem;
+		word-break: break-word;
+	}
+</style>

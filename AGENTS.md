@@ -1,0 +1,90 @@
+# AGENTS.md
+
+Guidance for AI coding agents working in this repo. Keep it short, keep it accurate, update it when the project changes.
+
+## Project overview
+
+`cbendel.me` is the root landing page for Chris Bendel's personal domain. It is a static Astro site that links out to subdomain projects. There is no backend, no database, no auth — just HTML, CSS, and a tiny amount of Astro templating.
+
+The site is intentionally minimal: monospace type, single column, no JavaScript shipped to the client by default. Resist the urge to add frameworks, animation libraries, analytics, or trackers.
+
+## Subdomain architecture
+
+Each significant project lives at its own subdomain of `cbendel.me`, deployed from its own repo:
+
+- `cbendel.me` — this repo, the root landing page / directory.
+- `photos.cbendel.me` — photography site.
+- `opencourts.cbendel.me` — opencourts project.
+- `work.cbendel.me` — *planned*, freelance / services site.
+- `blog.cbendel.me` — *planned*, writing.
+
+When a subdomain project outgrows the umbrella (revenue, branding, etc.) it can graduate to its own apex domain. Until then, the pattern is `<project>.cbendel.me`.
+
+The job of this repo is only to *link* to those subdomains — never to host their content.
+
+## Tech stack
+
+- **Astro 6** — static output, file-based routing under `src/pages/`.
+- **Yarn 4 (Plug'n'Play)** — `.pnp.cjs` and `.yarn/` are committed. Do not switch package managers without an explicit ask.
+- **TypeScript** — strict mode via `astro/tsconfigs/strict`.
+- **No CSS framework.** Plain CSS scoped to components, with a few global tokens in `src/layouts/Layout.astro`.
+- **Deploy target:** Cloudflare Pages (static output). No adapter needed while the site stays fully static.
+
+## Commands
+
+```sh
+yarn install        # install deps
+yarn dev            # local dev at http://localhost:4321
+yarn build          # build static site to ./dist
+yarn preview        # serve the built site locally
+yarn astro check    # type-check .astro files
+```
+
+Node `>=22.12.0` is required (see `package.json#engines`).
+
+## Repo layout
+
+```
+src/
+  layouts/Layout.astro    # single shared HTML shell, global styles
+  pages/index.astro       # the landing page — currently the only route; also hosts the top <nav>
+public/                   # static assets served as-is at the site root (favicon, etc.)
+astro.config.mjs          # Astro config (currently empty defaults)
+```
+
+The top `<nav>` lives inside `index.astro` for now. When a second page is added, lift the nav into `Layout.astro` (or a small `Nav.astro` component) so all pages share it.
+
+When adding a page, prefer extending `index.astro` over creating new routes. The site is supposed to fit on one screen.
+
+## Conventions
+
+- **Minimalism over flash.** Don't add gradients, hero animations, or hover effects beyond a plain underline.
+- **No client-side JavaScript.** Astro ships zero JS by default — keep it that way. If a future feature genuinely needs JS, justify it before adding.
+- **No external CSS or font CDNs.** Use the system sans-serif stack defined in `Layout.astro`.
+- **Light theme only.** No dark mode, no theme switcher. Tokens live in `:root` inside `Layout.astro`.
+- **Mobile-first CSS.** Base styles target small screens; widen with `@media (min-width: 640px)` and up. Don't write desktop-first rules and then shrink them down.
+- **Links to subdomains** should use the full `https://<sub>.cbendel.me` URL, not relative paths.
+- **Copy is lowercase and terse.** Section headers are lowercase. Project descriptions are one short sentence.
+
+## Code style
+
+- 2-space indent inside `<script>` / frontmatter; tabs are fine inside `.astro` markup since the starter uses them.
+- Prefer single-quote strings in TS, double-quote attributes in HTML.
+- Keep component frontmatter (`---` blocks) small. If it grows past ~20 lines, extract data to a sibling `.ts` file.
+- CSS variables for tokens live in `:root` inside `Layout.astro`. Don't duplicate hex codes elsewhere.
+
+## What not to do
+
+- Don't add a database, server runtime, or API routes. This site is static.
+- Don't add tracking, analytics, or third-party scripts without an explicit request.
+- Don't pull in UI libraries (Tailwind, shadcn, MUI, etc.).
+- Don't commit `dist/`, `node_modules/`, or env files.
+- Don't bump Astro across major versions without checking the migration guide first.
+
+## When you finish a change
+
+1. Run `yarn astro check` to verify types.
+2. Run `yarn build` to verify it builds clean.
+3. Spot-check `yarn preview` if the change is visual.
+
+That's it — no test suite, no lint runner configured yet. If one is added, list the command here.

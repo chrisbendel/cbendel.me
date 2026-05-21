@@ -38,6 +38,23 @@ Capturing the idea before it evaporates. Not sure I'll actually write — but if
 - Once `work.` and `blog.` exist, add them to the project list in `src/pages/index.astro`.
 - Consider a tiny "now" line ("currently: ____") sourced from a single file so it's a 10-second update.
 
+## New sections to add to index
+
+Inline TODOs already live in `src/pages/index.astro` for these — duplicating here so they don't get lost:
+
+### Open source contributions
+
+Capture meaningful upstream PRs / issues (not drive-by typo fixes). Seed list:
+
+- [LightZone](https://github.com/ktgw0316/LightZone) — RAW photo editor.
+- More TBD — actively look for projects to contribute to.
+
+### Services / Consulting
+
+Independent / freelance software work aimed at local businesses. Long-term home is `work.cbendel.me` (its own repo). On this page, just link out — don't duplicate the pitch.
+
+Need to figure out the actual plan first: target customer, offering shape, pricing, lead source.
+
 ## Deployment
 
 - Wire `cbendel.me` apex to Cloudflare Pages.

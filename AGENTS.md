@@ -25,7 +25,7 @@ The job of this repo is only to *link* to those subdomains — never to host the
 ## Tech stack
 
 - **Astro 6** — static output, file-based routing under `src/pages/`.
-- **Yarn 4 (Plug'n'Play)** — `.pnp.cjs` and `.yarn/` are committed. Do not switch package managers without an explicit ask.
+- **pnpm** — pinned in `package.json#packageManager`. Lockfile is `pnpm-lock.yaml`. Use `corepack` so you get the pinned version. Do not switch package managers without an explicit ask.
 - **TypeScript** — strict mode via `astro/tsconfigs/strict`.
 - **No CSS framework.** Plain CSS scoped to components, with a few global tokens in `src/layouts/Layout.astro`.
 - **Deploy target:** Cloudflare Pages (static output). No adapter needed while the site stays fully static.
@@ -33,11 +33,11 @@ The job of this repo is only to *link* to those subdomains — never to host the
 ## Commands
 
 ```sh
-yarn install        # install deps
-yarn dev            # local dev at http://localhost:4321
-yarn build          # build static site to ./dist
-yarn preview        # serve the built site locally
-yarn astro check    # type-check .astro files
+pnpm install         # install deps
+pnpm dev             # local dev at http://localhost:4321
+pnpm build           # build static site to ./dist
+pnpm preview         # serve the built site locally
+pnpm astro check     # type-check .astro files
 ```
 
 Node `>=22.12.0` is required (see `package.json#engines`).
@@ -83,8 +83,13 @@ When adding a page, prefer extending `index.astro` over creating new routes. The
 
 ## When you finish a change
 
-1. Run `yarn astro check` to verify types.
-2. Run `yarn build` to verify it builds clean.
-3. Spot-check `yarn preview` if the change is visual.
+1. Run `pnpm astro check` to verify types.
+2. Run `pnpm build` to verify it builds clean.
+3. Spot-check `pnpm preview` if the change is visual.
 
 That's it — no test suite, no lint runner configured yet. If one is added, list the command here.
+
+## pnpm notes
+
+- `package.json#pnpm.onlyBuiltDependencies` allows `esbuild` and `sharp` to run their install scripts. pnpm 10+ blocks postinstall scripts by default — add packages here if you see "Ignored build scripts" warnings for something Astro/Vite actually needs.
+- The lockfile is `pnpm-lock.yaml`. Commit it. Don't regenerate it without reason.

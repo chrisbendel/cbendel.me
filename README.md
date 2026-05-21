@@ -7,9 +7,9 @@ Each significant project lives at its own subdomain (`photos.cbendel.me`, `openc
 ## Develop
 
 ```sh
-yarn install
-yarn dev      # http://localhost:4321
-yarn build    # ./dist
+pnpm install
+pnpm dev      # http://localhost:4321
+pnpm build    # ./dist
 ```
 
 Requires Node `>=22.12.0`.
@@ -24,6 +24,17 @@ public/                  favicons and static assets
 AGENTS.md                guidance for AI coding agents
 TODO.md                  followup ideas
 ```
+
+## Deploy
+
+Cloudflare Pages. Auto-detects Astro. Settings:
+
+- Build command: `pnpm build`
+- Output directory: `dist`
+- Install command: `pnpm install`
+- Node version: `22`
+
+No adapter needed — `astro build` outputs static files.
 
 ## Followups
 

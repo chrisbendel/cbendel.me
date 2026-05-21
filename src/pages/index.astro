@@ -1,18 +1,67 @@
 ---
 import Layout from "../layouts/Layout.astro";
 
-const projects = [
+type ProjectLink = { label: string; href: string };
+type Project = {
+	name: string;
+	description: string;
+	href?: string;
+	links?: ProjectLink[];
+};
+
+const projects: Project[] = [
 	{
-		href: "https://photos.cbendel.me",
 		name: "photos.cbendel.me",
+		href: "https://photos.cbendel.me",
 		description: "Photography.",
 	},
 	{
-		href: "https://opencourts.cbendel.me",
 		name: "opencourts.cbendel.me",
+		href: "https://opencourts.cbendel.me",
 		description: "Find open pickleball/tennis courts.",
 	},
+	{
+		name: "Grateful Grabber",
+		description: "Browser extension. Save things you're grateful for.",
+		links: [
+			{
+				label: "chrome",
+				href: "https://chromewebstore.google.com/detail/grateful-grabber/oaodbbeaklbdmjcghbkcfgmioafnjbfe",
+			},
+			{
+				label: "firefox",
+				href: "https://addons.mozilla.org/en-US/firefox/addon/gratefulgrabber/",
+			},
+		],
+	},
+	{
+		name: "localbaker",
+		href: "https://localbaker.app",
+		description: "Local bakery directory.",
+		links: [
+			{ label: "github", href: "https://github.com/chrisbendel/localbaker" },
+		],
+	},
 ];
+
+/*
+ * TODO: Add an "Open source" section once there's enough contribution history to list.
+ *
+ * Seed entries:
+ *   - LightZone (https://github.com/ktgw0316/LightZone) — RAW photo editor.
+ *   - (more TBD — actively look for projects to contribute to.)
+ *
+ * Goal: capture meaningful upstream PRs / issues, not drive-by typo fixes.
+ * Render as a list with project name + a one-line on the contribution.
+ */
+
+/*
+ * TODO: Add a "Services / Consulting" section once `work.cbendel.me` exists.
+ *
+ * Planned home: work.cbendel.me (separate repo, see TODO.md).
+ * From this page, link out to that subdomain rather than duplicating copy.
+ * Use case: independent / freelance software work, aimed at local businesses.
+ */
 ---
 
 <Layout>
@@ -31,19 +80,36 @@ const projects = [
 				{
 					projects.map((p) => (
 						<li>
-							<a href={p.href}>{p.name}</a>
-							<span class="muted"> — {p.description}</span>
+							<div class="project-title">
+								{p.href ? <a href={p.href}>{p.name}</a> : <span>{p.name}</span>}
+								<span class="muted"> — {p.description}</span>
+							</div>
+							{p.links && p.links.length > 0 && (
+								<div class="project-links">
+									{p.links.map((link, i) => (
+										<>
+											{i > 0 && <span class="muted"> · </span>}
+											<a href={link.href}>{link.label}</a>
+										</>
+									))}
+								</div>
+							)}
 						</li>
 					))
 				}
 			</ul>
 		</section>
 
+		{/* TODO: <section> Open source — see frontmatter TODO. */}
+
+		{/* TODO: <section> Services — link out to work.cbendel.me once it exists. */}
+
 		<section>
 			<h2>Contact</h2>
 			<ul class="links">
 				<li><a href="mailto:chrissbendel@gmail.com">chrissbendel@gmail.com</a></li>
 				<li><a href="https://github.com/chrisbendel">github.com/chrisbendel</a></li>
+				<li><a href="https://www.linkedin.com/in/chrisbendel/">linkedin.com/in/chrisbendel</a></li>
 			</ul>
 		</section>
 	</main>
@@ -133,7 +199,17 @@ const projects = [
 	}
 
 	.links li {
-		margin-bottom: 0.25rem;
+		margin-bottom: 0.75rem;
 		word-break: break-word;
+	}
+
+	.project-title {
+		line-height: 1.5;
+	}
+
+	.project-links {
+		margin-top: 0.125rem;
+		padding-left: 1rem;
+		font-size: 0.85em;
 	}
 </style>

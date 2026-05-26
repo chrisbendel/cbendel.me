@@ -7,6 +7,7 @@ type Project = {
 	description: string;
 	href?: string;
 	links?: ProjectLink[];
+	comingSoon?: boolean;
 };
 
 const projects: Project[] = [
@@ -19,6 +20,11 @@ const projects: Project[] = [
 		name: "opencourts.cbendel.me",
 		href: "https://opencourts.cbendel.me",
 		description: "Find open pickleball/tennis courts.",
+	},
+	{
+		name: "software.cbendel.me",
+		description: "Software consulting & web development.",
+		comingSoon: true,
 	},
 	{
 		name: "Grateful Grabber",
@@ -56,10 +62,12 @@ const projects: Project[] = [
  */
 
 /*
- * TODO: Add a "Services / Consulting" section once `work.cbendel.me` exists.
+ * TODO: Wire up `software.cbendel.me` once the site exists.
  *
- * Planned home: work.cbendel.me (separate repo, see TODO.md).
- * From this page, link out to that subdomain rather than duplicating copy.
+ * Listed as a project entry with `comingSoon: true` for now (no href).
+ * Drop the `comingSoon` flag and add `href: "https://software.cbendel.me"` once live.
+ *
+ * Planned home: software.cbendel.me (separate repo, see TODO.md).
  * Use case: independent / freelance software work, aimed at local businesses.
  */
 ---
@@ -83,6 +91,7 @@ const projects: Project[] = [
 							<div class="project-title">
 								{p.href ? <a href={p.href}>{p.name}</a> : <span>{p.name}</span>}
 								<span class="muted"> — {p.description}</span>
+								{p.comingSoon && <span class="badge">soon</span>}
 							</div>
 							{p.links && p.links.length > 0 && (
 								<div class="project-links">
@@ -211,5 +220,19 @@ const projects: Project[] = [
 		margin-top: 0.125rem;
 		padding-left: 1rem;
 		font-size: 0.85em;
+	}
+
+	.badge {
+		display: inline-block;
+		margin-left: 0.375rem;
+		padding: 0 0.375rem;
+		font-size: 0.7em;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--muted);
+		border: 1px solid var(--border);
+		border-radius: 3px;
+		vertical-align: 2px;
 	}
 </style>

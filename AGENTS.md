@@ -15,7 +15,7 @@ Each significant project lives at its own subdomain of `cbendel.me`, deployed fr
 - `cbendel.me` — this repo, the root landing page / directory.
 - `photos.cbendel.me` — photography site.
 - `opencourts.cbendel.me` — opencourts project.
-- `work.cbendel.me` — *planned*, freelance / services site.
+- `software.cbendel.me` — *placeholder*, software consulting / web development site (listed on the index with a `soon` badge).
 - `blog.cbendel.me` — *planned*, writing.
 
 When a subdomain project outgrows the umbrella (revenue, branding, etc.) it can graduate to its own apex domain. Until then, the pattern is `<project>.cbendel.me`.

@@ -31,6 +31,7 @@ Capturing the idea before it evaporates. Not sure I'll actually write — but if
 
 ## Root site polish (this repo)
 
+- Put the LinkedIn link (linkedin.com/in/chrisbendel) back in the contact list once the profile is on again.
 - Add `og:image` meta + a basic open-graph card (1200x630 PNG in `public/`).
 - Add a `humans.txt` and/or `/.well-known/` niceties.
 - Add `software.` and `blog.` to the list when they exist.

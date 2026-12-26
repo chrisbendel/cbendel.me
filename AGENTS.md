@@ -47,12 +47,12 @@ Node `>=22.12.0` is required (see `package.json#engines`).
 ```
 src/
   layouts/Layout.astro    # single shared HTML shell, global styles
-  pages/index.astro       # the landing page — currently the only route; also hosts the top <nav>
+  pages/index.astro       # the landing page — currently the only route
 public/                   # static assets served as-is at the site root (favicon, etc.)
 astro.config.mjs          # Astro config (currently empty defaults)
 ```
 
-The top `<nav>` lives inside `index.astro` for now. When a second page is added, lift the nav into `Layout.astro` (or a small `Nav.astro` component) so all pages share it.
+There is no `<nav>` while the site is one page. If a second page is added, put one in `Layout.astro` (or a small `Nav.astro` component) so all pages share it.
 
 When adding a page, prefer extending `index.astro` over creating new routes. The site is supposed to fit on one screen.
 

@@ -8,6 +8,8 @@ const {
 	title = "Chris Bendel",
 	description = "Chris Bendel — personal site, projects, and contact.",
 } = Astro.props;
+
+const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -20,6 +22,11 @@ const {
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={url} />
+		<meta name="twitter:card" content="summary" />
 	</head>
 	<body>
 		<slot />

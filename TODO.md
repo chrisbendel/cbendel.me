@@ -6,7 +6,7 @@ Followup ideas for `cbendel.me`. Not commitments — just captured so they don't
 
 ### `software.cbendel.me` — software consulting / web dev site
 
-**Name decided: `software.cbendel.me`.** Already listed on the root index as a `comingSoon` placeholder.
+**Name decided: `software.cbendel.me`.** Not listed on the root index until it exists.
 
 Pitch page for freelance software work, aimed at small local businesses and any inbound from friends-of-friends. Goals:
 
@@ -18,7 +18,7 @@ Pitch page for freelance software work, aimed at small local businesses and any 
 
 Separate Astro repo so the marketing copy and analytics live on their own deploy cycle.
 
-Once live: drop `comingSoon` from the entry in `src/pages/index.astro` and add `href: "https://software.cbendel.me"`.
+Once live: add an entry to `projects` in `src/pages/index.astro` with `href: "https://software.cbendel.me"`.
 
 ### `blog.cbendel.me` — writing
 
@@ -33,7 +33,7 @@ Capturing the idea before it evaporates. Not sure I'll actually write — but if
 
 - Add `og:image` meta + a basic open-graph card (1200x630 PNG in `public/`).
 - Add a `humans.txt` and/or `/.well-known/` niceties.
-- Once `software.` goes live, drop its `comingSoon` flag and add the `href`. Add `blog.` to the list when it exists.
+- Add `software.` and `blog.` to the list when they exist.
 - Consider a tiny "now" line ("currently: ____") sourced from a single file so it's a 10-second update.
 
 ## New sections to add to index

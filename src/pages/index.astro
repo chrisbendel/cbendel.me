@@ -6,8 +6,8 @@ type Project = {
 	name: string;
 	description: string;
 	href?: string;
+	altLink?: ProjectLink;
 	links?: ProjectLink[];
-	comingSoon?: boolean;
 };
 
 const projects: Project[] = [
@@ -22,22 +22,20 @@ const projects: Project[] = [
 		description: "Find open pickleball/tennis courts.",
 	},
 	{
-		name: "software.cbendel.me",
-		description: "Software consulting & web development.",
-		comingSoon: true,
+		name: "Grateful Grabber",
+		href: "https://chromewebstore.google.com/detail/grateful-grabber/oaodbbeaklbdmjcghbkcfgmioafnjbfe",
+		altLink: {
+			label: "firefox",
+			href: "https://addons.mozilla.org/en-US/firefox/addon/gratefulgrabber/",
+		},
+		description: "Browser extension. Download Grateful Dead shows.",
 	},
 	{
-		name: "Grateful Grabber",
-		description: "Browser extension. Download Grateful Dead shows.",
+		name: "dailycomposition",
+		href: "https://dailycomposition.com",
+		description: "One photo a day to train your eye for composition.",
 		links: [
-			{
-				label: "chrome",
-				href: "https://chromewebstore.google.com/detail/grateful-grabber/oaodbbeaklbdmjcghbkcfgmioafnjbfe",
-			},
-			{
-				label: "firefox",
-				href: "https://addons.mozilla.org/en-US/firefox/addon/gratefulgrabber/",
-			},
+			{ label: "github", href: "https://github.com/chrisbendel/dailycomposition" },
 		],
 	},
 	{
@@ -60,16 +58,6 @@ const projects: Project[] = [
  * Goal: capture meaningful upstream PRs / issues, not drive-by typo fixes.
  * Render as a list with project name + a one-line on the contribution.
  */
-
-/*
- * TODO: Wire up `software.cbendel.me` once the site exists.
- *
- * Listed as a project entry with `comingSoon: true` for now (no href).
- * Drop the `comingSoon` flag and add `href: "https://software.cbendel.me"` once live.
- *
- * Planned home: software.cbendel.me (separate repo, see TODO.md).
- * Use case: independent / freelance software work, aimed at local businesses.
- */
 ---
 
 <Layout>
@@ -90,8 +78,8 @@ const projects: Project[] = [
 						<li>
 							<div class="project-title">
 								{p.href ? <a href={p.href}>{p.name}</a> : <span>{p.name}</span>}
+								{p.altLink && <span class="muted"> (<a href={p.altLink.href}>{p.altLink.label}</a>)</span>}
 								<span class="muted"> — {p.description}</span>
-								{p.comingSoon && <small> (soon)</small>}
 							</div>
 							{p.links && p.links.length > 0 && (
 								<div class="project-links">
@@ -220,10 +208,5 @@ const projects: Project[] = [
 		margin-top: 0.125rem;
 		padding-left: 1rem;
 		font-size: 0.85em;
-	}
-
-	small {
-		color: var(--muted);
-		font-style: italic;
 	}
 </style>

@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { cameraArt } from "../camera-art";
 
 type ProjectLink = { label: string; href: string };
 type Project = {
@@ -104,6 +105,8 @@ const projects: Project[] = [
 				<li><a href="https://github.com/chrisbendel">github.com/chrisbendel</a></li>
 			</ul>
 		</section>
+
+		<pre class="art" role="img" aria-label="ASCII art of a photographer working a large format camera, pointed at mountains and pine trees">{cameraArt}</pre>
 	</main>
 </Layout>
 
@@ -182,5 +185,20 @@ const projects: Project[] = [
 		margin-top: 0.125rem;
 		padding-left: 1rem;
 		font-size: 0.85em;
+	}
+
+	.art {
+		margin: 0;
+		color: var(--muted);
+		font-family: ui-monospace, Menlo, Consolas, monospace;
+		font-size: min(8px, 2.4vw);
+		line-height: 1.2;
+		overflow: hidden;
+	}
+
+	@media (min-width: 640px) {
+		.art {
+			font-size: 12px;
+		}
 	}
 </style>

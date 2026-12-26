@@ -28,7 +28,7 @@ The job of this repo is only to *link* to those subdomains — never to host the
 - **pnpm** — pinned in `package.json#packageManager`. Lockfile is `pnpm-lock.yaml`. Use `corepack` so you get the pinned version. Do not switch package managers without an explicit ask.
 - **TypeScript** — strict mode via `astro/tsconfigs/strict`.
 - **No CSS framework.** Plain CSS scoped to components, with a few global tokens in `src/layouts/Layout.astro`.
-- **Deploy target:** Cloudflare Pages (static output). No adapter needed while the site stays fully static.
+- **Deploy target:** Cloudflare Workers static assets, configured in `wrangler.jsonc`. No Astro adapter and no Worker script while the site stays fully static.
 
 ## Commands
 
@@ -50,7 +50,8 @@ src/
   pages/index.astro       # the landing page — currently the only route
   camera-art.ts           # ASCII art shown at the bottom of the landing page
 public/                   # static assets served as-is at the site root (favicon, etc.)
-astro.config.mjs          # Astro config (currently empty defaults)
+astro.config.mjs          # Astro config (just the site URL)
+wrangler.jsonc            # Cloudflare deploy config
 ```
 
 There is no `<nav>` while the site is one page. If a second page is added, put one in `Layout.astro` (or a small `Nav.astro` component) so all pages share it.

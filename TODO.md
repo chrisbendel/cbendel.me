@@ -56,6 +56,5 @@ Need to figure out the actual plan first: target customer, offering shape, prici
 
 ## Deployment
 
-- Wire `cbendel.me` apex to Cloudflare Pages.
 - Set up automatic preview deploys on PRs.
-- Confirm DNS for `photos.`, `opencourts.` siblings is unaffected by Pages config.
+- Confirm DNS for `photos.`, `opencourts.` siblings is unaffected by the Workers config.

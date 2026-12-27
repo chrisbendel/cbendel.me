@@ -15,7 +15,7 @@ Each significant project lives at its own subdomain of `cbendel.me`, deployed fr
 - `cbendel.me` — this repo, the root landing page / directory.
 - `photos.cbendel.me` — photography site.
 - `opencourts.cbendel.me` — opencourts project.
-- `software.cbendel.me` — *placeholder*, software consulting / web development site (listed on the index with a `soon` badge).
+- `software.cbendel.me` — *planned*, software consulting / web development site (not listed on the index).
 - `blog.cbendel.me` — *planned*, writing.
 
 When a subdomain project outgrows the umbrella (revenue, branding, etc.) it can graduate to its own apex domain. Until then, the pattern is `<project>.cbendel.me`.
@@ -28,7 +28,7 @@ The job of this repo is only to *link* to those subdomains — never to host the
 - **pnpm** — pinned in `package.json#packageManager`. Lockfile is `pnpm-lock.yaml`. Use `corepack` so you get the pinned version. Do not switch package managers without an explicit ask.
 - **TypeScript** — strict mode via `astro/tsconfigs/strict`.
 - **No CSS framework.** Plain CSS scoped to components, with a few global tokens in `src/layouts/Layout.astro`.
-- **Deploy target:** Cloudflare Pages (static output). No adapter needed while the site stays fully static.
+- **Deploy target:** Cloudflare Workers static assets, configured in `wrangler.jsonc`. No Astro adapter and no Worker script while the site stays fully static.
 
 ## Commands
 
@@ -47,12 +47,14 @@ Node `>=22.12.0` is required (see `package.json#engines`).
 ```
 src/
   layouts/Layout.astro    # single shared HTML shell, global styles
-  pages/index.astro       # the landing page — currently the only route; also hosts the top <nav>
+  pages/index.astro       # the landing page — currently the only route
+  camera-art.ts           # ASCII art shown at the top of the landing page
 public/                   # static assets served as-is at the site root (favicon, etc.)
-astro.config.mjs          # Astro config (currently empty defaults)
+astro.config.mjs          # Astro config (just the site URL)
+wrangler.jsonc            # Cloudflare deploy config
 ```
 
-The top `<nav>` lives inside `index.astro` for now. When a second page is added, lift the nav into `Layout.astro` (or a small `Nav.astro` component) so all pages share it.
+There is no `<nav>` while the site is one page. If a second page is added, put one in `Layout.astro` (or a small `Nav.astro` component) so all pages share it.
 
 When adding a page, prefer extending `index.astro` over creating new routes. The site is supposed to fit on one screen.
 

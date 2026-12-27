@@ -10,11 +10,9 @@
     "build": "astro build",
     "preview": "pnpm run build && wrangler dev",
     "astro": "astro",
-    "generate-types": "wrangler types",
     "deploy": "pnpm run build && wrangler deploy"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^13.5.3",
     "astro": "^6.3.1"
   },
   "packageManager": "pnpm@10.33.2",

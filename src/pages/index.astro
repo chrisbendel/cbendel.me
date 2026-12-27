@@ -1,13 +1,14 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { cameraArt } from "../camera-art";
 
 type ProjectLink = { label: string; href: string };
 type Project = {
 	name: string;
 	description: string;
 	href?: string;
+	altLink?: ProjectLink;
 	links?: ProjectLink[];
-	comingSoon?: boolean;
 };
 
 const projects: Project[] = [
@@ -22,22 +23,20 @@ const projects: Project[] = [
 		description: "Find open pickleball/tennis courts.",
 	},
 	{
-		name: "software.cbendel.me",
-		description: "Software consulting & web development.",
-		comingSoon: true,
+		name: "Grateful Grabber",
+		href: "https://chromewebstore.google.com/detail/grateful-grabber/oaodbbeaklbdmjcghbkcfgmioafnjbfe",
+		altLink: {
+			label: "firefox",
+			href: "https://addons.mozilla.org/en-US/firefox/addon/gratefulgrabber/",
+		},
+		description: "Browser extension. Download Grateful Dead shows.",
 	},
 	{
-		name: "Grateful Grabber",
-		description: "Browser extension. Download Grateful Dead shows.",
+		name: "dailycomposition",
+		href: "https://dailycomposition.com",
+		description: "One photo a day to train your eye for composition.",
 		links: [
-			{
-				label: "chrome",
-				href: "https://chromewebstore.google.com/detail/grateful-grabber/oaodbbeaklbdmjcghbkcfgmioafnjbfe",
-			},
-			{
-				label: "firefox",
-				href: "https://addons.mozilla.org/en-US/firefox/addon/gratefulgrabber/",
-			},
+			{ label: "github", href: "https://github.com/chrisbendel/dailycomposition" },
 		],
 	},
 	{
@@ -60,27 +59,15 @@ const projects: Project[] = [
  * Goal: capture meaningful upstream PRs / issues, not drive-by typo fixes.
  * Render as a list with project name + a one-line on the contribution.
  */
-
-/*
- * TODO: Wire up `software.cbendel.me` once the site exists.
- *
- * Listed as a project entry with `comingSoon: true` for now (no href).
- * Drop the `comingSoon` flag and add `href: "https://software.cbendel.me"` once live.
- *
- * Planned home: software.cbendel.me (separate repo, see TODO.md).
- * Use case: independent / freelance software work, aimed at local businesses.
- */
 ---
 
 <Layout>
-	<nav class="topnav" aria-label="Primary">
-		<ul></ul>
-	</nav>
-
 	<main>
 		<header>
 			<h1>Chris Bendel</h1>
 		</header>
+
+		<pre class="art" role="img" aria-label="ASCII art of a photographer with a large format camera on a cliff, above a valley of mountains and pine trees" set:html={cameraArt} />
 
 		<section>
 			<h2>Projects</h2>
@@ -90,8 +77,8 @@ const projects: Project[] = [
 						<li>
 							<div class="project-title">
 								{p.href ? <a href={p.href}>{p.name}</a> : <span>{p.name}</span>}
+								{p.altLink && <span class="muted"> (<a href={p.altLink.href}>{p.altLink.label}</a>)</span>}
 								<span class="muted"> — {p.description}</span>
-								{p.comingSoon && <small> (soon)</small>}
 							</div>
 							{p.links && p.links.length > 0 && (
 								<div class="project-links">
@@ -118,34 +105,12 @@ const projects: Project[] = [
 			<ul class="links">
 				<li><a href="mailto:chrissbendel@gmail.com">chrissbendel@gmail.com</a></li>
 				<li><a href="https://github.com/chrisbendel">github.com/chrisbendel</a></li>
-				<li><a href="https://www.linkedin.com/in/chrisbendel/">linkedin.com/in/chrisbendel</a></li>
 			</ul>
 		</section>
 	</main>
 </Layout>
 
 <style>
-	.topnav {
-		max-width: 640px;
-		margin: 0 auto;
-		padding: 1rem 1.25rem 0;
-	}
-
-	@media (min-width: 640px) {
-		.topnav {
-			padding: 1.5rem 1.5rem 0;
-		}
-	}
-
-	.topnav ul {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		display: flex;
-		gap: 1.25rem;
-		flex-wrap: wrap;
-	}
-
 	main {
 		max-width: 640px;
 		margin: 0 auto;
@@ -159,13 +124,7 @@ const projects: Project[] = [
 	}
 
 	header {
-		margin-bottom: 2.5rem;
-	}
-
-	@media (min-width: 640px) {
-		header {
-			margin-bottom: 3rem;
-		}
+		margin-bottom: 1.5rem;
 	}
 
 	h1 {
@@ -222,8 +181,30 @@ const projects: Project[] = [
 		font-size: 0.85em;
 	}
 
-	small {
+	.art {
+		margin: 0 0 2.5rem;
 		color: var(--muted);
-		font-style: italic;
+		font-family: ui-monospace, Menlo, Consolas, monospace;
+		font-size: min(8px, 2.4vw);
+		line-height: 1.2;
+		overflow: hidden;
+	}
+
+	.art :global(.far) {
+		color: var(--art-far);
+	}
+
+	.art :global(.mid) {
+		color: var(--art-mid);
+	}
+
+	.art :global(.front) {
+		color: var(--fg);
+	}
+
+	@media (min-width: 640px) {
+		.art {
+			font-size: 12px;
+		}
 	}
 </style>

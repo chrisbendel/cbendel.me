@@ -1,6 +1,6 @@
 # cbendel.me
 
-Root landing page for [cbendel.me](https://cbendel.me). Static Astro site, deployed to Cloudflare Pages.
+Root landing page for [cbendel.me](https://cbendel.me). Static Astro site, deployed to Cloudflare Workers.
 
 Each significant project lives at its own subdomain (`photos.cbendel.me`, `opencourts.cbendel.me`, etc.) from its own repo. This repo only owns the root index page.
 
@@ -27,14 +27,11 @@ TODO.md                  followup ideas
 
 ## Deploy
 
-Cloudflare Pages. Auto-detects Astro. Settings:
+Cloudflare Workers, serving static files only. Settings are in `wrangler.jsonc`, and Workers Builds runs on each push.
 
-- Build command: `pnpm build`
-- Output directory: `dist`
-- Install command: `pnpm install`
-- Node version: `22`
+`pnpm run deploy` builds and deploys by hand.
 
-No adapter needed — `astro build` outputs static files.
+No adapter needed — `astro build` outputs static files to `dist/`.
 
 ## Followups
 

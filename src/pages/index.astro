@@ -106,7 +106,7 @@ const projects: Project[] = [
 			</ul>
 		</section>
 
-		<pre class="art" role="img" aria-label="ASCII art of a photographer working a large format camera, pointed at mountains and pine trees">{cameraArt}</pre>
+		<pre class="art" role="img" aria-label="ASCII art of a photographer with a large format camera on a cliff, above a valley of mountains and pine trees" set:html={cameraArt} />
 	</main>
 </Layout>
 
@@ -194,6 +194,18 @@ const projects: Project[] = [
 		font-size: min(8px, 2.4vw);
 		line-height: 1.2;
 		overflow: hidden;
+	}
+
+	.art :global(.far) {
+		color: var(--art-far);
+	}
+
+	.art :global(.mid) {
+		color: var(--art-mid);
+	}
+
+	.art :global(.front) {
+		color: var(--fg);
 	}
 
 	@media (min-width: 640px) {

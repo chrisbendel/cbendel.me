@@ -48,7 +48,7 @@ Node `>=22.12.0` is required (see `package.json#engines`).
 src/
   layouts/Layout.astro    # single shared HTML shell, global styles
   pages/index.astro       # the landing page — currently the only route
-  camera-art.ts           # ASCII art shown at the bottom of the landing page
+  camera-art.ts           # ASCII art shown at the top of the landing page
 public/                   # static assets served as-is at the site root (favicon, etc.)
 astro.config.mjs          # Astro config (just the site URL)
 wrangler.jsonc            # Cloudflare deploy config
